@@ -269,9 +269,9 @@ export default function BuyChips() {
   // Medios de Xsolla del país (en prueba: solo admins y mods). El backend decide el país por la IP;
   // solo a un admin le respeta el que eligió arriba, y valida el medio de nuevo al crear el pago.
   const xsollaCountry = XSOLLA_COUNTRY_BY_REGION[region] || "OTHER";
-  const [xsolla, setXsolla] = useState({ country: null, currency: null, methods: [], prices: {} });
+  const [xsolla, setXsolla] = useState({ country: null, currency: null, methods: [], prices: {}, packageIds: null });
   useEffect(() => {
-    const none = { country: null, currency: null, methods: [], prices: {} };
+    const none = { country: null, currency: null, methods: [], prices: {}, packageIds: null };
     if (!xsollaAvailable || regionLoading) {
       setXsolla(none);
       return;
@@ -283,7 +283,14 @@ export default function BuyChips() {
         if (cancelled) return;
         setXsolla(
           data?.enabled
-            ? { country: data.country, currency: data.currency, methods: data.methods || [], prices: data.prices || {} }
+            ? {
+                country: data.country,
+                currency: data.currency,
+                methods: data.methods || [],
+                prices: data.prices || {},
+                // Paquetes que Xsolla vende en el país (ej. Argentina sin los de 50 y 200 dólares).
+                packageIds: Array.isArray(data.packageIds) ? data.packageIds : null,
+              }
             : none,
         );
       })
@@ -425,17 +432,19 @@ export default function BuyChips() {
   }, [currentUser?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   // Oferta express: cualquier paquete da sus fichas multiplicadas (el backend decide lo que se acredita).
   const offerMultiplier = currentOffer?.multiplier ?? 1;
-  const visibleChipOptions = CHIP_CATALOG[catalogCurrency].map((chip) =>
-    offerMultiplier > 1 ? { ...chip, chips: chip.offerChips * offerMultiplier } : chip,
-  );
+  // Con Xsolla, solo los paquetes que se venden en el país (el backend también lo valida).
+  const xsollaSells = (packageId) => !payingWithXsolla || !xsolla.packageIds || xsolla.packageIds.includes(packageId);
+  const visibleChipOptions = CHIP_CATALOG[catalogCurrency]
+    .filter((chip) => xsollaSells(chip.id))
+    .map((chip) => (offerMultiplier > 1 ? { ...chip, chips: chip.offerChips * offerMultiplier } : chip));
   // "Mejor valor": el paquete con mas bonus (mas fichas por cada peso o dolar).
   const bestValueId = visibleChipOptions.reduce((best, c) => (!best || promoPercentOf(c) > promoPercentOf(best) ? c : best), null)?.id;
-  const offerItem = currentOffer?.items.find((item) => item.currency === catalogCurrency);
+  const offerItem = currentOffer?.items.find((item) => item.currency === catalogCurrency && xsollaSells(item.packageId));
   const offerChip = offerItem ? { id: offerItem.packageId, currency: offerItem.currency, price: offerItem.price, chips: offerItem.chips } : null;
   useEffect(() => {
     if (offerChip) setSelectedChip(offerChip);
     else setSelectedChip(visibleChipOptions.find((chip) => chip.id === selectedChip?.id) ?? visibleChipOptions[0]);
-  }, [catalogCurrency, paymentMethod, offerChip?.id, offerMultiplier]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [catalogCurrency, paymentMethod, offerChip?.id, offerMultiplier, xsolla.packageIds]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Fetch real transaction history from backend
   useEffect(() => {
