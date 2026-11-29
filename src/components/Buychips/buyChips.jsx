@@ -434,8 +434,16 @@ export default function BuyChips() {
   const offerMultiplier = currentOffer?.multiplier ?? 1;
   // Con Xsolla, solo los paquetes que se venden en el país (el backend también lo valida).
   const xsollaSells = (packageId) => !payingWithXsolla || !xsolla.packageIds || xsolla.packageIds.includes(packageId);
+  // Xsolla en Argentina acredita las fichas del paquete en pesos de Mercado Pago del mismo precio
+  // (1 USD = 1.000 ARS), igual que el backend (xsollaCreditPackage en xsolla.service.ts).
+  const xsollaArsEquivalent = (chip) => {
+    if (!payingWithXsolla || xsolla.country !== "AR") return chip;
+    const ars = CHIP_CATALOG.ARS.find((p) => p.price === chip.price * 1000);
+    return ars ? { ...chip, chips: ars.chips, offerChips: ars.offerChips } : chip;
+  };
   const visibleChipOptions = CHIP_CATALOG[catalogCurrency]
     .filter((chip) => xsollaSells(chip.id))
+    .map(xsollaArsEquivalent)
     .map((chip) => (offerMultiplier > 1 ? { ...chip, chips: chip.offerChips * offerMultiplier } : chip));
   // "Mejor valor": el paquete con mas bonus (mas fichas por cada peso o dolar).
   const bestValueId = visibleChipOptions.reduce((best, c) => (!best || promoPercentOf(c) > promoPercentOf(best) ? c : best), null)?.id;
@@ -444,7 +452,7 @@ export default function BuyChips() {
   useEffect(() => {
     if (offerChip) setSelectedChip(offerChip);
     else setSelectedChip(visibleChipOptions.find((chip) => chip.id === selectedChip?.id) ?? visibleChipOptions[0]);
-  }, [catalogCurrency, paymentMethod, offerChip?.id, offerMultiplier, xsolla.packageIds]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [catalogCurrency, paymentMethod, offerChip?.id, offerMultiplier, xsolla.packageIds, xsolla.country]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Fetch real transaction history from backend
   useEffect(() => {
