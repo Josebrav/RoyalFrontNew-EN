@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
+import logo from "../../assets/LogoOficial.PNG";
 
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.royaljuegos.app";
 
@@ -43,45 +44,93 @@ export default function AppDownloadGate() {
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[100000] flex items-center justify-center p-5 bg-[#07061a]/95 backdrop-blur-md overflow-y-auto">
-      <div
-        className="relative w-full max-w-sm rounded-2xl border border-[#e6b84c]/60 p-7 text-center space-y-5"
-        style={{
-          background: "radial-gradient(120% 80% at 50% 0%, #3b1d7a 0%, #160f3a 55%, #0b0a22 100%)",
-          boxShadow: "0 0 40px rgba(230,184,76,0.25)",
-        }}
-      >
-        <span className="material-symbols-outlined text-[#ffe08f]" style={{ fontSize: 64 }}>
-          smartphone
-        </span>
-        <h2 className="text-2xl font-black text-white leading-tight uppercase">
-          Descargá nuestra app
-        </h2>
-        <p className="text-[#d6d0e8] text-base leading-relaxed">
-          Para jugar en <strong className="text-[#ffe08f]">RoyalJuegos</strong> desde el celular tenés que descargar
-          la app gratis de la Play Store. ¡Todos tus juegos favoritos en tu teléfono!
-        </p>
-        <a
-          href={PLAY_STORE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 w-full py-4 rounded-xl font-black uppercase tracking-wide text-[#1a1206] no-underline active:scale-95 transition-transform"
-          style={{ background: "linear-gradient(180deg,#fff0a8,#f7cd4f 45%,#e2a21c)", border: "1px solid #fff1b0" }}
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#1a1206" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7l-.1.1zm13.3 13.3-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1zm-.1.1L13.4 12 3.6 21.8c.4.4 1 .4 1.7.1l11.5-6.7M16.8 8.8 5.3 2.1c-.7-.4-1.3-.3-1.7.1l9.8 9.8 3.4-3.2z" />
-          </svg>
-          Descargar en Play Store
-        </a>
-        <button
-          type="button"
-          onClick={dismiss}
-          className="bg-transparent border-0 text-[#8f8aa8] text-xs underline cursor-pointer"
-        >
-          Seguir en la web
-        </button>
+    <div
+      className="fixed inset-0 z-[100000] flex items-center justify-center p-5 overflow-y-auto"
+      style={{ background: "radial-gradient(90% 60% at 50% 20%, rgba(124,58,237,0.45), rgba(7,6,26,0.97) 70%)", backdropFilter: "blur(10px)" }}
+    >
+      <style>{GATE_CSS}</style>
+      <div className="gate-card relative w-full max-w-sm rounded-[22px] p-[2px]">
+        <div className="relative rounded-[20px] px-6 pt-7 pb-6 text-center overflow-hidden" style={{ background: "linear-gradient(180deg,#24124f 0%,#130b33 55%,#0a0820 100%)" }}>
+          {/* brillo de fondo */}
+          <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full" style={{ background: "radial-gradient(circle, rgba(247,205,79,0.28), transparent 65%)" }} />
+
+          <img src={logo} alt="RoyalJuegos" className="gate-logo relative mx-auto w-56 h-auto" />
+
+          <div className="relative mt-5 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-[#1a1206]" style={{ background: "linear-gradient(90deg,#fff0a8,#f7cd4f)" }}>
+            <span className="material-symbols-outlined text-[14px]">smartphone</span>
+            Nueva app oficial
+          </div>
+
+          <h2 className="relative mt-3 text-[28px] leading-[1.05] font-black uppercase text-white" style={{ textShadow: "0 2px 0 #000, 0 0 18px rgba(167,139,250,0.6)" }}>
+            Descargá
+            <br />
+            <span style={{ background: "linear-gradient(180deg,#fff6c9,#f7cd4f 55%,#d99a1c)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", textShadow: "none" }}>
+              nuestra app
+            </span>
+          </h2>
+
+          <p className="relative mt-3 text-[15px] leading-relaxed text-[#d6d0e8]">
+            Para jugar en <strong className="text-[#ffe08f]">RoyalJuegos</strong> desde el celular descargá la app gratis de la Play Store.
+          </p>
+
+          <ul className="relative mt-4 grid grid-cols-3 gap-2 list-none p-0">
+            {[
+              ["sports_esports", "Todos tus juegos"],
+              ["public", "Jugá donde quieras"],
+              ["redeem", "Fichas gratis"],
+            ].map(([icon, label]) => (
+              <li key={icon} className="rounded-xl border border-white/10 bg-white/5 py-2.5 px-1">
+                <span className="material-symbols-outlined text-[#f7cd4f] text-[22px] block">{icon}</span>
+                <span className="block mt-0.5 text-[11px] font-bold leading-tight text-white/85">{label}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="gate-play relative mt-6 flex items-center justify-center gap-3 w-full rounded-2xl bg-black py-3 px-4 no-underline active:scale-95 transition-transform"
+            aria-label="Disponible en Google Play"
+          >
+            <PlayLogo />
+            <span className="text-left leading-none">
+              <span className="block text-[11px] font-semibold uppercase tracking-wider text-white/80">Disponible en</span>
+              <span className="block mt-1 text-[22px] font-bold text-white" style={{ fontFamily: "'Product Sans', Arial, sans-serif" }}>Google Play</span>
+            </span>
+          </a>
+
+          <button type="button" onClick={dismiss} className="relative mt-4 bg-transparent border-0 text-[#8f8aa8] text-xs underline cursor-pointer">
+            Seguir en la web
+          </button>
+        </div>
       </div>
     </div>,
     document.body,
   );
 }
+
+/** Logo de Google Play a color (el triangulo de 4 colores). */
+function PlayLogo() {
+  return (
+    <svg width="34" height="38" viewBox="0 0 40 44" aria-hidden="true">
+      <path fill="#00d7fe" d="M1.1 1.3C.4 2 0 3.1 0 4.5v35c0 1.4.4 2.5 1.1 3.2L21 22 1.1 1.3z" />
+      <path fill="#ffce00" d="M27.7 29 21 22l6.7-7 8 4.6c2.3 1.3 2.3 3.5 0 4.8L27.7 29z" />
+      <path fill="#ff3a44" d="M27.7 29 21 22 1.1 42.7c.7.8 2 .9 3.4.1L27.7 29z" />
+      <path fill="#00f076" d="M27.7 15 4.5 1.2C3.1.4 1.8.5 1.1 1.3L21 22l6.7-7z" />
+    </svg>
+  );
+}
+
+const GATE_CSS = `
+.gate-card {
+  background: linear-gradient(135deg, #fff0a8, #e6b84c 30%, #7c3aed 60%, #f7cd4f);
+  box-shadow: 0 0 0 1px rgba(255,240,168,0.25), 0 20px 60px rgba(0,0,0,0.6), 0 0 50px rgba(247,205,79,0.25);
+}
+.gate-logo { filter: drop-shadow(0 4px 14px rgba(247,205,79,0.45)); animation: gateGlow 2.6s ease-in-out infinite; }
+@keyframes gateGlow {
+  0%, 100% { filter: drop-shadow(0 4px 14px rgba(247,205,79,0.35)); }
+  50% { filter: drop-shadow(0 4px 22px rgba(247,205,79,0.75)); }
+}
+.gate-play { border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 0 3px rgba(247,205,79,0.25); }
+`;
