@@ -27,6 +27,9 @@ import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import RequireAuth from './components/ProtectedRoute/RequireAuth';
 import GameDetail from './components/Juegos/GameDetail/gameDetail';
 import GlobalChat from './components/GlobalChat/globalChat';
+import XmasTheme from './components/Xmas/xmasTheme';
+import XmasBanner from './components/Xmas/xmasBanner';
+import { useXmasActive } from './utils/xmasTheme';
 
 // Paginas que se descargan recien cuando alguien las abre (admin, juegos, compra, perfil...): la
 // primera pantalla carga mucho menos JavaScript. Inicio y la ficha de cada juego quedan en el paquete principal.
@@ -109,6 +112,7 @@ function App() {
   const { currentUser } = useSelector((state) => state);
   const location = useLocation();
   const navigate = useNavigate();
+  const xmasActive = useXmasActive();
   useSeo();
   const dispatch = useDispatch();
 
@@ -284,6 +288,12 @@ function App() {
               currentUser?.id && !location.pathname.includes('/game') ? 'md:pl-16 lg:pl-56' : ''
             }`}
           >
+          {/* Navidad: banner con cuenta regresiva arriba del inicio (solo en temporada, ver utils/xmasTheme) */}
+          {xmasActive && location.pathname === '/' && (
+            <div className="px-4 md:px-margin-desktop pt-4 max-w-container-max mx-auto w-full">
+              <XmasBanner />
+            </div>
+          )}
           <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -372,6 +382,7 @@ function App() {
           {!location.pathname.includes('/game') && <Footer />}
           </div>
         </div>
+        <XmasTheme />
         <GlobalChat />
         <MissionsTour />
         <RankUpNotice />
