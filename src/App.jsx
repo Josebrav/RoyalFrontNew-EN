@@ -10,6 +10,7 @@ import Home from './components/Home/home';
 import { AuthProvider } from './context/oauthContext';
 import MissionsTour from './components/Missions/missionsTour';
 import RankUpNotice from './components/RankUpNotice/rankUpNotice';
+import CommemorativeBadgeNotice from './components/CommemorativeBadges/commemorativeBadgeNotice';
 import OfferBanner from './components/OfferBanner/offerBanner';
 import AppDownloadGate from './components/AppDownloadGate/appDownloadGate';
 import FeaturedNews from './components/FeaturedNews/featuredNews';
@@ -377,6 +378,7 @@ function App() {
         <GlobalChat />
         <MissionsTour />
         <RankUpNotice />
+        <CommemorativeBadgeNotice />
         <OfferBanner />
         <AppDownloadGate />
         <FeaturedNews />
