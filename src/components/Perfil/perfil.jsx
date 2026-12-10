@@ -13,6 +13,8 @@ import insigniaAdmin from "../../assets/InsigniaAdmin.png";
 import insigniaMod from "../../assets/InsigniaMod.png";
 import AvatarImg from "../Avatar/avatarImg";
 import FondosShop from "./fondosShop";
+import CosmeticsModal from "../Cosmetics/cosmeticsModal";
+import { CosmeticFrame, avatarSrcWith, useEquippedCosmetics } from "../../utils/cosmetics";
 import { profileBackgroundImage, profileBackgroundTheme } from "../../data/profileBackgrounds";
 import {
   viewedUserProfile,
@@ -64,6 +66,7 @@ const Perfil = ({ isPublic = false }) => {
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isFondosOpen, setIsFondosOpen] = useState(false);
+  const [isCosmeticsOpen, setIsCosmeticsOpen] = useState(false);
   const [previewBackground, setPreviewBackground] = useState(undefined);
   // Lo que quedo puesto despues de comprar/usar en la tienda (el perfil publico propio no se recarga solo)
   const [appliedBackground, setAppliedBackground] = useState(undefined);
@@ -253,6 +256,8 @@ const Perfil = ({ isPublic = false }) => {
   const avatarSrc = user?.id
     ? `${API_URL}/user/${user.id}/avatar-image?v=${user.lastSeen ? new Date(user.lastSeen).getTime() : 0}`
     : null;
+  // Marco y avatar navideño puestos (ver utils/cosmetics y "Mis cosméticos").
+  const equipped = useEquippedCosmetics(user?.id);
 
   useEffect(() => {
     if (user) {
@@ -561,6 +566,17 @@ const Perfil = ({ isPublic = false }) => {
               {isOwnProfile && (
                 <button
                   type="button"
+                  onClick={() => setIsCosmeticsOpen(true)}
+                  title="Marcos, avatares e insignias"
+                  className="h-8 sm:h-10 px-3 sm:px-4 rounded-full bg-gradient-to-b from-[#e11d48] to-[#15803d] border-2 border-[#ffd84a] text-white font-black text-[0.6875rem] sm:text-sm tracking-wide flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-transform cursor-pointer flex-shrink-0 shadow-[0_0_12px_rgba(225,29,72,0.6)]"
+                >
+                  <span className="material-symbols-outlined text-[16px] sm:text-[18px]">auto_awesome</span>
+                  COSMÉTICOS
+                </button>
+              )}
+              {isOwnProfile && (
+                <button
+                  type="button"
                   onClick={() => setIsSettingsOpen(true)}
                   title="Configuración de Perfil"
                   className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/50 backdrop-blur-sm border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/40 transition-all cursor-pointer flex-shrink-0"
@@ -601,7 +617,7 @@ const Perfil = ({ isPublic = false }) => {
                   <AvatarImg
                     alt="Avatar de Usuario"
                     className="w-full h-full object-contain object-bottom"
-                    src={avatarSrc || user.image || null}
+                    src={avatarSrcWith(equipped, avatarSrc || user.image || null)}
                     fallback={
                       <div className="w-full h-full rounded-full royal-gold-gradient flex items-center justify-center text-surface-container-lowest text-2xl sm:text-4xl font-bold">
                         {getInitials(user.nick)}
@@ -609,6 +625,7 @@ const Perfil = ({ isPublic = false }) => {
                     }
                   />
                 )}
+                <CosmeticFrame equipped={equipped} />
                 {isOwnProfile && (
                   <button
                     type="button"
@@ -1187,6 +1204,14 @@ const Perfil = ({ isPublic = false }) => {
             </div>
           </div>
         </div>
+      )}
+      {isOwnProfile && (
+        <CosmeticsModal
+          open={isCosmeticsOpen}
+          onClose={() => setIsCosmeticsOpen(false)}
+          userId={user.id}
+          avatarSrc={avatarSrc || user.image || null}
+        />
       )}
       {isOwnProfile && (
         <FondosShop
