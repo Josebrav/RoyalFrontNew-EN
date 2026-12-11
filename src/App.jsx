@@ -9,6 +9,7 @@ import Footer from './components/footer/footer';
 import Home from './components/Home/home';
 import { AuthProvider } from './context/oauthContext';
 import MissionsTour from './components/Missions/missionsTour';
+import { SHOW_TUTORIALS } from './config/tutorials';
 import RankUpNotice from './components/RankUpNotice/rankUpNotice';
 import OfferBanner from './components/OfferBanner/offerBanner';
 import AppDownloadGate from './components/AppDownloadGate/appDownloadGate';
@@ -375,7 +376,7 @@ function App() {
         </div>
         <XmasTheme />
         <GlobalChat />
-        <MissionsTour />
+        {SHOW_TUTORIALS.missions && <MissionsTour />}
         <RankUpNotice />
         <OfferBanner />
         <AppDownloadGate />
