@@ -70,6 +70,8 @@ export default function Sidebar() {
     { to: "/admin/referrals", icon: "diversity_3", label: t("sidebar.referidos"), color: "#2dd4bf" },
     { to: "/admin/trophies", icon: "military_tech", label: t("sidebar.trofeos"), color: "#4f8fe0" },
     { to: "/admin/game-images", icon: "photo_library", label: t("sidebar.imagenesJuegos"), color: "#4caf7d" },
+    // Video Bingo en prueba: solo el staff lo ve (no está en el catálogo de juegos)
+    { to: "/game/videobingo", icon: "casino", label: t("sidebar.videoBingo"), color: "#e6c364" },
     ...(currentUser?.role === "admin" || currentUser?.role === "mod" ? [{ to: "/admin/bingo-bots", icon: "smart_toy", label: t("sidebar.bots"), color: "#a855f7" }] : []),
   ];
 
