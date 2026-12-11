@@ -4,7 +4,7 @@ import { updateSiteContentText } from "../../redux/actions";
 import { XMAS_SITE_KEY, isXmasSeason } from "../../utils/xmasTheme";
 
 const OPTIONS = [
-  { value: "auto", label: "Automático (15 dic – 6 ene)" },
+  { value: "auto", label: "Automático (1 dic – 6 ene)" },
   { value: "on", label: "Siempre encendido" },
   { value: "off", label: "Apagado" },
 ];

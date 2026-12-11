@@ -2,7 +2,8 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useSelector } from "react-redux";
 
 // Tema navideño de todo el sitio (nieve, colores, gorrito en el logo, banner con cuenta regresiva).
-// Se enciende solo del 15 de diciembre al 6 de enero, hora Argentina (UTC-3), todos los años.
+// Se enciende solo del 1 de diciembre al 6 de enero, hora Argentina (UTC-3), todos los años
+// (hasta el 14 el banner cuenta para el arranque del evento, el 15).
 // El admin puede forzarlo desde el Panel de Operaciones: guarda "on" / "off" / "auto" en el
 // contenido del sitio (clave xmas.theme), así se apaga o se prende sin tocar código.
 // Para probarlo antes de fecha: entrar con ?navidad=1 (y ?navidad=0 para volver a lo normal).
@@ -16,12 +17,10 @@ const SNOW_KEY = "rg_xmas_snow";
 /** Fecha "de pared" en Argentina: se leen día/mes/año con los getters UTC. */
 const arWall = (now) => new Date(now + AR_OFFSET_MS);
 
-/** ¿Está dentro de la temporada (15 dic 00:00 a 6 ene 23:59, hora AR)? */
+/** ¿Está dentro de la temporada (1 dic 00:00 a 6 ene 23:59, hora AR)? */
 export function isXmasSeason(now = Date.now()) {
   const d = arWall(now);
-  const month = d.getUTCMonth();
-  const day = d.getUTCDate();
-  return (month === 11 && day >= 15) || (month === 0 && day <= 6);
+  return d.getUTCMonth() === 11 || (d.getUTCMonth() === 0 && d.getUTCDate() <= 6);
 }
 
 /** Momento (ms) de las 00:00 hora AR de una fecha dada. */
