@@ -5,6 +5,7 @@ import { fetchAdminOverview } from '../../../redux/actions';
 import { RANK_META } from '../../../utils/rank';
 import CountryStats from './countryStats';
 import UserInsights from './userInsights';
+import XmasAdminSwitch from '../../Xmas/xmasAdminSwitch';
 
 const numberFormat = (n) => new Intl.NumberFormat('es-ES').format(n || 0);
 
@@ -69,6 +70,8 @@ const AdminDashboard = () => {
               Métricas en tiempo real de la plataforma: usuarios, fichas y actividad reciente.
             </p>
           </div>
+          <div className="flex flex-col items-end gap-3">
+          <XmasAdminSwitch />
           <button
             onClick={() => navigate('/admin/users')}
             className="px-6 py-2.5 rounded-xl bg-primary text-on-primary font-bold font-label-lg hover:brightness-110 transition-all active:scale-95 flex items-center gap-2"
@@ -76,6 +79,7 @@ const AdminDashboard = () => {
             <span className="material-symbols-outlined text-[18px]">manage_accounts</span>
             Gestionar Usuarios
           </button>
+          </div>
         </div>
 
         {/* KPI Cards */}
