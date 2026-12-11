@@ -28,13 +28,16 @@ export function isXmasSeason(now = Date.now()) {
 const arMidnight = (year, month, day) => Date.UTC(year, month, day) - AR_OFFSET_MS;
 
 /**
- * A qué cuenta el banner: Navidad (25 dic 00:00), después Año Nuevo (1 ene 00:00).
+ * A qué cuenta el banner: hasta el 14 dic, al arranque del evento (15 dic 00:00); después
+ * Navidad (25 dic 00:00) y luego Año Nuevo (1 ene 00:00).
  * Del 1 al 6 de enero ya no hay cuenta: se saluda por el año nuevo.
  */
 export function xmasCountdownTarget(now = Date.now()) {
   const d = arWall(now);
   const year = d.getUTCFullYear();
   if (d.getUTCMonth() === 0) return { kind: "newYearDone", year, target: null };
+  // Antes del 15: cuenta para el arranque del evento (anticipo para que la gente vuelva ese día).
+  if (d.getUTCDate() < 15) return { kind: "eventStart", year: year + 1, target: arMidnight(year, 11, 15) };
   const christmas = arMidnight(year, 11, 25);
   if (now < christmas) return { kind: "christmas", year: year + 1, target: christmas };
   return { kind: "newYear", year: year + 1, target: arMidnight(year + 1, 0, 1) };
@@ -59,6 +62,25 @@ export function resolveXmasActive(setting, now = Date.now()) {
   if (value === "off") return previewOn;
   if (value === "on") return true;
   return previewOn || isXmasSeason(now);
+}
+
+/** Anticipo: del 1 al 14 de diciembre (hora AR) solo se muestra el banner contando hasta el 15. */
+export function isXmasTeaser(now = Date.now()) {
+  const d = arWall(now);
+  return d.getUTCMonth() === 11 && d.getUTCDate() < 15;
+}
+
+/** Hook: ¿va el banner del inicio? En temporada, o en el anticipo (salvo que el admin lo haya apagado). */
+export function useXmasBannerVisible() {
+  const setting = useSelector((state) => state.siteContent?.[XMAS_SITE_KEY]?.text);
+  const active = useXmasActive();
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 60 * 1000);
+    return () => clearInterval(id);
+  }, []);
+  const off = String(setting || "").trim().toLowerCase() === "off";
+  return active || (!off && isXmasTeaser(now));
 }
 
 /** Hook: ¿está activo el tema navideño ahora? Revisa la fecha cada minuto (se prende/apaga solo). */

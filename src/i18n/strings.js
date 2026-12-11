@@ -8,6 +8,9 @@ const STRINGS = {
   es: {
     "nav.inicio": "Inicio",
     "xmas.title": "¡Feliz Navidad en RoyalGames!",
+    "xmas.teaserTitle": "¡Se viene la Navidad en RoyalGames!",
+    "xmas.teaserSubtitle": "Desde el 15 de diciembre: evento navideño con misiones especiales y regalos que solo vas a poder conseguir esta Navidad.",
+    "xmas.countEventStart": "El evento empieza en",
     "xmas.subtitle": "Del 15 de diciembre al 6 de enero la sala se viste de fiesta.",
     "xmas.countChristmas": "Faltan para Navidad",
     "xmas.countNewYear": "Faltan para Año Nuevo",
@@ -267,6 +270,9 @@ const STRINGS = {
   en: {
     "nav.inicio": "Home",
     "xmas.title": "Merry Christmas at RoyalGames!",
+    "xmas.teaserTitle": "Christmas is coming to RoyalGames!",
+    "xmas.teaserSubtitle": "Starting December 15: a Christmas event with special missions and gifts you can only get this Christmas.",
+    "xmas.countEventStart": "The event starts in",
     "xmas.subtitle": "From December 15 to January 6 the lobby is dressed for the holidays.",
     "xmas.countChristmas": "Countdown to Christmas",
     "xmas.countNewYear": "Countdown to New Year",
@@ -526,6 +532,9 @@ const STRINGS = {
   pt: {
     "nav.inicio": "Início",
     "xmas.title": "Feliz Natal no RoyalGames!",
+    "xmas.teaserTitle": "O Natal está chegando no RoyalGames!",
+    "xmas.teaserSubtitle": "A partir de 15 de dezembro: evento de Natal com missões especiais e presentes que só dá para conseguir neste Natal.",
+    "xmas.countEventStart": "O evento começa em",
     "xmas.subtitle": "De 15 de dezembro a 6 de janeiro o salão entra no clima de festa.",
     "xmas.countChristmas": "Faltam para o Natal",
     "xmas.countNewYear": "Faltam para o Ano Novo",

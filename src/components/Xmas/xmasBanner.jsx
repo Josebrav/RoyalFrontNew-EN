@@ -35,7 +35,8 @@ export default function XmasBanner() {
 
   const { kind, year, target } = xmasCountdownTarget(now);
   const left = target ? splitMs(target - now) : null;
-  const label = kind === "christmas" ? t("xmas.countChristmas") : t("xmas.countNewYear");
+  const teaser = kind === "eventStart";
+  const label = teaser ? t("xmas.countEventStart") : kind === "christmas" ? t("xmas.countChristmas") : t("xmas.countNewYear");
 
   return (
     <section className="xmas-banner" aria-label={t("xmas.title")}>
@@ -45,9 +46,9 @@ export default function XmasBanner() {
       <div className="xmas-banner-content">
         <div className="min-w-0">
           <h2 className="xmas-banner-title">
-            {kind === "newYearDone" ? t("xmas.happyNewYear").replace("{year}", year) : t("xmas.title")}
+            {kind === "newYearDone" ? t("xmas.happyNewYear").replace("{year}", year) : teaser ? t("xmas.teaserTitle") : t("xmas.title")}
           </h2>
-          <p className="xmas-banner-sub">{t("xmas.subtitle")}</p>
+          <p className="xmas-banner-sub">{teaser ? t("xmas.teaserSubtitle") : t("xmas.subtitle")}</p>
         </div>
         {left && (
           <div className="flex flex-col items-center md:items-end gap-1.5 flex-shrink-0" role="timer" aria-live="off">

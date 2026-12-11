@@ -29,7 +29,7 @@ import { t } from "../../i18n/strings";
 import { LOCALE } from "../../i18n/locale";
 import SeoIntro from "./seoIntro";
 import XmasBanner from "../Xmas/xmasBanner";
-import { useXmasActive } from "../../utils/xmasTheme";
+import { useXmasBannerVisible } from "../../utils/xmasTheme";
 import { POINTS_AND_TOURNAMENTS_NEWS_ID, newsArticlePath } from "../../data/newsLinks";
 
 // Colores del podio (1, 2, 3) y del resto de la lista de Top Ganadores.
@@ -44,7 +44,7 @@ export default function Home() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { currentUser } = useSelector((state) => state);
-  const xmasActive = useXmasActive();
+  const xmasActive = useXmasBannerVisible();
   // Sin miniatura propia, las tarjetas usan la portada que ya se habia subido (games.<slug>.cover).
   const siteContent = useSelector((state) => state.siteContent);
   const cardFallback = (game) => {
