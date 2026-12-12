@@ -1,13 +1,13 @@
 import { BadgeImage, formatSerial } from "./badgeUtils";
 
-// Insignias conmemorativas del autor junto a su nick en el chat general (el back las manda en
+// Insignias conmemorativas del autor junto a su nick en los chats (el back las manda en
 // cada mensaje como badges: [{ key, serial }], Fundador primero).
 const BADGE_META = {
   founder: { title: "Fundador" },
   first_christmas_2026: { title: "Primera Navidad" },
 };
 
-export default function ChatBadges({ badges }) {
+export default function ChatBadges({ badges, size = "w-[18px] h-[18px]" }) {
   if (!Array.isArray(badges) || badges.length === 0) return null;
   return (
     <>
@@ -20,7 +20,7 @@ export default function ChatBadges({ badges }) {
               badgeKey={b.key}
               src={`/assets/xmas/${b.key === "founder" ? "badge_founder" : "badge_first_christmas_2026"}.png`}
               alt={title}
-              className="w-4 h-4 inline-block object-contain"
+              className={`${size} inline-block object-contain`}
             />
           </span>
         );
