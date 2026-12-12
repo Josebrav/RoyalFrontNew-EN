@@ -347,7 +347,7 @@ function App() {
             <Route path="/game/sweetfuturist" element={<RequireAuth><SweetFuturist /></RequireAuth>} />
             <Route path="/game/chocolate" element={<RequireAuth><Chocolate /></RequireAuth>} />
             {/* Video Bingo en prueba: solo admins y mods (no está en el catálogo) */}
-            <Route path="/game/videobingo" element={<ProtectedRoute><VideoBingo /></ProtectedRoute>} />
+            <Route path="/game/videobingo" element={<RequireAuth><VideoBingo /></RequireAuth>} />
             <Route path="/game/domino" element={<RequireAuth><Domino /></RequireAuth>} />
             <Route path="/game/parchis" element={<RequireAuth><Parchis /></RequireAuth>} />
             <Route path="/game/buraco" element={<RequireAuth><Buraco /></RequireAuth>} />
