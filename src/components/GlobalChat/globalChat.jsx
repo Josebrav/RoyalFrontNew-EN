@@ -9,6 +9,7 @@ import { swalThemeConfig } from "../../utils/formatters";
 import { getRankMeta } from "../../utils/rank";
 import { LOCALE } from "../../i18n/locale";
 import { t } from "../../i18n/strings";
+import ChatBadges from "../CommemorativeBadges/chatBadges";
 
 /**
  * Chat general en vivo (todo el sitio), contra el GlobalChatGateway del backend en /chat/ws.
@@ -460,6 +461,7 @@ export default function GlobalChat() {
                         >
                           {m.nick}
                         </button>
+                        <ChatBadges badges={m.badges} />
                         <RoleTag role={m.role} />
                         {rankMeta && (
                           <span
