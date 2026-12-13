@@ -217,7 +217,8 @@ export default function ChristmasEvent() {
       <div className="px-4 md:px-margin-desktop max-w-5xl mx-auto">
         {/* Cabecera */}
         <header className="relative rounded-2xl overflow-hidden border mb-6" style={{ borderColor: `${GOLD}55`, background: `linear-gradient(135deg, ${RED}55, #0d0f1f 55%, ${GREEN}55)` }}>
-          <XmasImg src={xmasAssetUrl("xmas_banner_home")} icon="" className="absolute inset-0 w-full h-full object-cover opacity-60" />
+          <XmasImg src={xmasAssetUrl("xmas_banner_home")} icon="" className="absolute inset-0 w-full h-full object-cover opacity-60 hidden md:block" />
+          <XmasImg src={xmasAssetUrl("xmas_banner_mobile")} icon="" className="absolute inset-0 w-full h-full object-cover opacity-60 md:hidden" />
           <div className="relative p-5 md:p-8">
             <h1 className="text-3xl md:text-4xl font-black tracking-tight flex items-center gap-3">
               <span className="material-symbols-outlined text-[36px]" style={{ color: "#e0f2fe", fontVariationSettings: "'FILL' 1" }}>ac_unit</span>
