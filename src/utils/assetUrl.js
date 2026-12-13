@@ -1,7 +1,7 @@
 // Imágenes pesadas (evento de Navidad: marcos, avatares, insignias, íconos, banners) servidas desde S3,
 // no desde Vercel. Se suben convertidas a WebP con el script del back (npm run assets:xmas).
 //
-// VITE_ASSETS_URL: carpeta base en el bucket, ej. https://baazaar.s3.us-east-2.amazonaws.com/assets
+// VITE_ASSETS_URL: carpeta base en el bucket, ej. https://royaljuegos-imagenes.s3.us-east-2.amazonaws.com/assets
 //   (mañana puede ser un dominio de CloudFront: solo cambia esta variable).
 // VITE_ASSETS_VERSION: número que va en la URL (?v=). Las imágenes se guardan con caché de 1 año, así
 //   que al reemplazar alguna se sube este número y todos ven la nueva.
