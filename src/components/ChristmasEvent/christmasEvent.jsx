@@ -243,6 +243,12 @@ export default function ChristmasEvent() {
           </div>
         )}
 
+        {data?.preview && (
+          <div className="rounded-xl border border-amber-400/40 bg-amber-400/10 p-3 mb-6 text-center text-amber-100 text-sm">
+            Vista previa para el staff: el evento todavía no empezó para los jugadores. Lo que juntes y reclames ahora es real.
+          </div>
+        )}
+
         {data && notStarted && (
           <div className="rounded-xl border border-white/10 p-4 mb-6 text-center text-white">
             El evento empieza en <b>{timeLeft(data.startsAt, now)}</b>. ¡Preparate!

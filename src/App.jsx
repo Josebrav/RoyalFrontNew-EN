@@ -9,6 +9,7 @@ import Footer from './components/footer/footer';
 import Home from './components/Home/home';
 import { AuthProvider } from './context/oauthContext';
 import MissionsTour from './components/Missions/missionsTour';
+import { SHOW_TUTORIALS } from './config/tutorials';
 import RankUpNotice from './components/RankUpNotice/rankUpNotice';
 import CommemorativeBadgeNotice from './components/CommemorativeBadges/commemorativeBadgeNotice';
 import OfferBanner from './components/OfferBanner/offerBanner';
@@ -60,6 +61,7 @@ const GamerZone = lazy(() => import('./components/Juegos/GamerZone/gamerzone'));
 const RoyalCats = lazy(() => import('./components/Juegos/RoyalCats/royalcats'));
 const SweetFuturist = lazy(() => import('./components/Juegos/SweetFuturist/sweetfuturist'));
 const Chocolate = lazy(() => import('./components/Juegos/Chocolate/chocolate'));
+const VideoBingo = lazy(() => import('./components/Juegos/VideoBingo/videobingo'));
 const Domino = lazy(() => import('./components/Juegos/Domino/domino'));
 const Parchis = lazy(() => import('./components/Juegos/Parchis/parchis'));
 const Buraco = lazy(() => import('./components/Juegos/Buraco/buraco'));
@@ -347,6 +349,8 @@ function App() {
             <Route path="/game/royalcats" element={<RequireAuth><RoyalCats /></RequireAuth>} />
             <Route path="/game/sweetfuturist" element={<RequireAuth><SweetFuturist /></RequireAuth>} />
             <Route path="/game/chocolate" element={<RequireAuth><Chocolate /></RequireAuth>} />
+            {/* Video Bingo en prueba: solo admins y mods (no está en el catálogo) */}
+            <Route path="/game/videobingo" element={<RequireAuth><VideoBingo /></RequireAuth>} />
             <Route path="/game/domino" element={<RequireAuth><Domino /></RequireAuth>} />
             <Route path="/game/parchis" element={<RequireAuth><Parchis /></RequireAuth>} />
             <Route path="/game/buraco" element={<RequireAuth><Buraco /></RequireAuth>} />
@@ -378,7 +382,7 @@ function App() {
         </div>
         <XmasTheme />
         <GlobalChat />
-        <MissionsTour />
+        {SHOW_TUTORIALS.missions && <MissionsTour />}
         <RankUpNotice />
         <CommemorativeBadgeNotice />
         <OfferBanner />
