@@ -23,7 +23,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const auth = useAuth();
-  // Tema navideño (15 dic a 6 ene): gorrito en el logo, guirnalda de luces y botón de la nieve.
+  // Tema navideño (16 dic a 6 ene): gorrito en el logo, guirnalda de luces y botón de la nieve.
   const xmas = useXmasActive();
 
   const handleLogOut = async () => {
