@@ -23,7 +23,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const auth = useAuth();
-  // Tema navideño (15 dic a 6 ene): gorrito en el logo, guirnalda de luces y botón de la nieve.
+  // Tema navideño (16 dic a 6 ene): gorrito en el logo, guirnalda de luces y botón de la nieve.
   const xmas = useXmasActive();
 
   const handleLogOut = async () => {
@@ -147,10 +147,11 @@ export default function Navbar() {
         {/* Center Section: User chip (avatar + nick/rank + fichas), centered on the whole bar */}
         <div className="flex items-center justify-self-center">
           {currentUser?.id && (
-            <div className="hud-chip-frame hidden sm:block max-w-[18rem]">
+            <div className="relative hidden sm:block max-w-[18rem]">
+            <div className="hud-chip-frame">
             <div className="hud-chip flex items-center gap-3 pl-2 pr-4 py-1 h-16">
-              {/* Con marco, avatar de 40px y 4px más adentro: el marco (1,39x) entra entero en el chip, cuyo
-                  clip-path (bordes y esquinas cortadas) recortaba el marco con el avatar de 48px. */}
+              {/* Con marco, avatar de 40px y 4px más adentro. El marco se dibuja afuera del chip (abajo), porque
+                  el clip-path del chip (esquinas cortadas) le recortaba la punta de arriba (gorro, estrella...). */}
               <div className={`relative flex-shrink-0 ${equipped?.frame ? "w-10 h-10 ml-1" : "w-12 h-12"}`}>
               <button
                 type="button"
@@ -169,7 +170,6 @@ export default function Navbar() {
                   }
                 />
               </button>
-              <CosmeticFrame equipped={equipped} />
               </div>
               <button
                 type="button"
@@ -188,6 +188,13 @@ export default function Navbar() {
                 </span>
               </button>
             </div>
+            </div>
+            {/* Mismo lugar que el avatar: 1px del borde + pl-2 (8px) + ml-1 (4px); (64px - 40px) / 2 + 1px arriba. */}
+            {equipped?.frame && (
+              <div className="absolute pointer-events-none" style={{ left: 13, top: 13, width: 40, height: 40, zIndex: 5 }}>
+                <CosmeticFrame equipped={equipped} />
+              </div>
+            )}
             </div>
           )}
         </div>
