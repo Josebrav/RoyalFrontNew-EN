@@ -16,7 +16,6 @@ import { t } from "../../i18n/strings";
 import { useXmasActive } from "../../utils/xmasTheme";
 import SantaHat from "../Xmas/santaHat";
 import SnowToggle from "../Xmas/snowToggle";
-import XmasAsset from "../Xmas/xmasAsset";
 
 export default function Navbar() {
   const { currentUser } = useSelector((state) => state);
@@ -242,7 +241,7 @@ export default function Navbar() {
       </div>
       {xmas && (
         <div className="xmas-garland" aria-hidden="true">
-          <XmasAsset id="xmas_deco_garland" className="xmas-garland-img" fallback={<span className="xmas-garland-css" />} />
+          <span className="xmas-garland-css" />
         </div>
       )}
     </header>
