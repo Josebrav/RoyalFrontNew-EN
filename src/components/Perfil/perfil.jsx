@@ -614,15 +614,13 @@ const Perfil = ({ isPublic = false }) => {
               <div
                 className="relative aspect-square w-full flex items-center justify-center bg-transparent overflow-visible"
               >
-                {/* Con marco, el avatar va como en el resto del sitio: cuadrado redondeado que llena la caja
-                    (object-cover), así el marco calza; con object-contain quedaba más chico y pegado abajo. */}
-                <div
-                  className={equipped?.frame ? "w-full h-full overflow-hidden bg-surface-container-lowest" : "w-full h-full"}
-                  style={equipped?.frame ? { borderRadius: "20%" } : undefined}
-                >
+                {/* Con o sin marco el avatar se ve igual: entero, del tamaño de la caja y sobre el fondo del
+                    perfil. El marco solo se dibuja alrededor (antes, con marco, se recortaba con object-cover
+                    sobre un cuadrado oscuro: parecía un zoom y tapaba el fondo). */}
+                <div className="w-full h-full">
                   <AvatarImg
                     alt="Avatar de Usuario"
-                    className={`w-full h-full ${equipped?.frame ? "object-cover object-top" : "object-contain object-bottom"}`}
+                    className="w-full h-full object-contain object-bottom"
                     src={avatarSrcWith(equipped, avatarSrc || user.image || null)}
                     fallback={
                       <div className="w-full h-full rounded-full royal-gold-gradient flex items-center justify-center text-surface-container-lowest text-2xl sm:text-4xl font-bold">
