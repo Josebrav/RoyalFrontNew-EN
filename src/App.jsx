@@ -29,7 +29,6 @@ import useSeo from './utils/useSeo';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import RequireAuth from './components/ProtectedRoute/RequireAuth';
 import GameDetail from './components/Juegos/GameDetail/gameDetail';
-import GlobalChat from './components/GlobalChat/globalChat';
 import XmasTheme from './components/Xmas/xmasTheme';
 
 // Paginas que se descargan recien cuando alguien las abre (admin, juegos, compra, perfil...): la
@@ -384,7 +383,6 @@ function App() {
           </div>
         </div>
         <XmasTheme />
-        <GlobalChat />
         {SHOW_TUTORIALS.missions && <MissionsTour />}
         {SHOW_TUTORIALS.christmas && <ChristmasTour />}
         <RankUpNotice />
