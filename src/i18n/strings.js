@@ -282,6 +282,7 @@ const STRINGS = {
     "xmasGift.itemReady": "Prenda sorpresa: ya está en tu vestidor.",
     "xmasGift.itemSoon": "Prenda sorpresa: llega pronto a tu vestidor.",
     "xmasGift.great": "¡Genial!",
+    "xmasGift.previewNote": "Vista previa del staff: las fichas no se acreditaron. Vas a poder abrirla de verdad cuando empiece.",
     "xmasGift.cardTitle": "Tu Caja de Navidad te espera",
     "xmasGift.cardBody": "Abrila hasta el 26 de diciembre: {chips} fichas y premios exclusivos.",
     "dailyBonus.title": "Bono Diario",

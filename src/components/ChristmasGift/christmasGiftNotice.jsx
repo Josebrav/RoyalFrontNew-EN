@@ -68,7 +68,7 @@ export default function ChristmasGiftNotice() {
       const [res] = await Promise.all([claimChristmasGift(userId), wait]);
       setGift(res.gift);
       setPhase("result");
-      if (currentUser?.email) dispatch(getUserByEmail(currentUser.email))?.catch?.(() => {});
+      if (res.balance != null && currentUser?.email) dispatch(getUserByEmail(currentUser.email))?.catch?.(() => {});
     } catch (err) {
       await wait;
       setError(err?.response?.data?.message || t("xmasGift.error"));
@@ -154,6 +154,7 @@ function GiftResult({ gift, onClose }) {
       </div>
       <div className="space-y-1 relative z-10">
         <h2 className="font-headline-md text-headline-md text-white">{t("xmasGift.resultTitle")}</h2>
+        {gift.preview && <p className="text-xs text-amber-300">{t("xmasGift.previewNote")}</p>}
         {gift.vipLevel ? (
           <p className="text-xs text-on-surface-variant">{t("xmasGift.vipNote").replace("{level}", gift.vipLevel)}</p>
         ) : null}
