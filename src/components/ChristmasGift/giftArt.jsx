@@ -25,6 +25,17 @@ function GiftSvg({ className = "" }) {
   );
 }
 
+/**
+ * Ícono web de la prenda sorpresa. El id de la prenda no cambia, pero el bastón de caramelo tiene
+ * ícono propio para mujer (labios rosados): users.sexo 'M' → xmas_acc_candycane_m; hombre o sin
+ * sexo → xmas_acc_candycane (mismo criterio que genderOfSexo del back).
+ */
+const FEMALE_ICONS = { xmas_acc_candycane: "xmas_acc_candycane_m" };
+export function giftItemIconId(itemId, sexo) {
+  if (!itemId) return null;
+  return sexo === "M" ? FEMALE_ICONS[itemId] || itemId : itemId;
+}
+
 export function GiftBox({ className = "w-32 h-32" }) {
   return <XmasAsset id="xmas_icon_gift" alt="Caja de Navidad" className={`${className} object-contain`} fallback={<GiftSvg className={className} />} />;
 }

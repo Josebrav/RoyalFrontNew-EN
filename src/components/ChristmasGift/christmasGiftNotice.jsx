@@ -6,7 +6,7 @@ import { getUserByEmail } from "../../redux/actions";
 import { RARITY } from "../../utils/cosmetics";
 import XmasAsset from "../Xmas/xmasAsset";
 import { BadgeImage, formatSerial } from "../CommemorativeBadges/badgeUtils";
-import { GiftBox, RewardBurst } from "./giftArt";
+import { GiftBox, RewardBurst, giftItemIconId } from "./giftArt";
 import useChristmasGift, { OPEN_CHRISTMAS_GIFT, claimChristmasGift } from "./useChristmasGift";
 import "./christmasGift.css";
 
@@ -119,7 +119,7 @@ export default function ChristmasGiftNotice() {
           </>
         )}
 
-        {shown && <GiftResult gift={shown} onClose={close} />}
+        {shown && <GiftResult gift={shown} sexo={currentUser?.sexo} onClose={close} />}
       </div>
     </div>,
     document.body
@@ -141,7 +141,7 @@ function Prize({ children, title, subtitle, delay = 0 }) {
   );
 }
 
-function GiftResult({ gift, onClose }) {
+function GiftResult({ gift, sexo, onClose }) {
   const rarity = RARITY[gift.item?.rarity];
   return (
     <>
@@ -195,7 +195,7 @@ function GiftResult({ gift, onClose }) {
           subtitle={gift.item?.granted ? t("xmasGift.itemReady") : t("xmasGift.itemSoon")}
         >
           <XmasAsset
-            id={gift.item?.id}
+            id={giftItemIconId(gift.item?.id, sexo)}
             alt={gift.item?.name}
             className="w-14 h-14 object-contain"
             fallback={<GiftBoxMini />}
