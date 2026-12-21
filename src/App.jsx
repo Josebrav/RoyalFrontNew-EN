@@ -1,3 +1,4 @@
+import ThemeChoice from "./components/ThemeChoice/themeChoice";
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import { Container } from '@chakra-ui/react';
@@ -29,6 +30,7 @@ import { capturePromoFromUrl, getPendingPromo, clearPendingPromo } from './utils
 import useSeo from './utils/useSeo';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import RequireAuth from './components/ProtectedRoute/RequireAuth';
+import Configuracion from './components/Configuracion/configuracion';
 import GameDetail from './components/Juegos/GameDetail/gameDetail';
 import XmasTheme from './components/Xmas/xmasTheme';
 
@@ -272,9 +274,9 @@ function App() {
 
   return (
     <Container
-      bg="#303030"
-      color="#e9e1d7"
-      className="bg-background text-on-background"
+      bg="transparent"
+      color="var(--site-ink)"
+      className="site-shell bg-background text-on-background"
       maxW="100%"
       w="100%"
       mt={0}
@@ -287,8 +289,9 @@ function App() {
         <div className="flex flex-col flex-1">
           <Nav />
           <Sidebar />
+          <ThemeChoice />
           <div
-            className={`transition-all duration-300 flex flex-col flex-1 ${
+            className={`transition-all duration-300 flex flex-col flex-1 ${location.pathname.startsWith('/admin') ? 'force-dark' : ''} ${
               currentUser?.id && !location.pathname.includes('/game') ? 'md:pl-16 lg:pl-56' : ''
             }`}
           >
@@ -329,6 +332,7 @@ function App() {
             <Route path="/noticias" element={<News />} />
             <Route path="/rangos" element={<RankSystem />} />
             <Route path="/misiones" element={<RequireAuth><Missions /></RequireAuth>} />
+            <Route path="/configuracion" element={<RequireAuth><Configuracion /></RequireAuth>} />
             <Route path="/navidad" element={<RequireAuth><ChristmasEvent /></RequireAuth>} />
             <Route path="/about" element={<AboutUs />} />
             <Route path="/terminos-y-condiciones" element={<TermsAndConditions />} />
